@@ -1,0 +1,181 @@
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Employee {
+    int id;
+    String name;
+    String department;
+    double salary;
+
+    Employee(int id, String name, String department, double salary) {
+        this.id = id;
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
+    }
+
+    void display() {
+        System.out.println("Employee ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Department: " + department);
+        System.out.println("Salary: " + salary);
+        System.out.println("-------------------------");
+    }
+}
+
+public class EmployeeManagementSystem {
+
+    static ArrayList<Employee> employees = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    static Employee findEmployee(int id) {
+        for (Employee e : employees) {
+            if (e.id == id) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+    static void addEmployee() {
+        System.out.print("Enter Employee ID: ");
+        int id = Integer.parseInt(sc.nextLine());
+
+        if (findEmployee(id) != null) {
+            System.out.println("Employee ID already exists!");
+            return;
+        }
+
+        System.out.print("Enter Employee Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Department: ");
+        String department = sc.nextLine();
+
+        System.out.print("Enter Salary: ");
+        double salary = Double.parseDouble(sc.nextLine());
+
+        if (salary < 0) {
+            System.out.println("Salary cannot be negative!");
+            return;
+        }
+
+        employees.add(new Employee(id, name, department, salary));
+        System.out.println("Employee added successfully!");
+    }
+
+    static void viewEmployees() {
+        if (employees.isEmpty()) {
+            System.out.println("No employee records found.");
+            return;
+        }
+
+        System.out.println("\n--- Employee Details ---");
+        for (Employee e : employees) {
+            e.display();
+        }
+    }
+
+    static void searchEmployee() {
+        System.out.print("Enter Employee ID to search: ");
+        int id = Integer.parseInt(sc.nextLine());
+
+        Employee e = findEmployee(id);
+
+        if (e != null) {
+            System.out.println("Employee Found!");
+            e.display();
+        } else {
+            System.out.println("Employee not found!");
+        }
+    }
+
+    static void updateEmployee() {
+        System.out.print("Enter Employee ID to update: ");
+        int id = Integer.parseInt(sc.nextLine());
+
+        Employee e = findEmployee(id);
+
+        if (e != null) {
+            System.out.print("Enter New Name: ");
+            e.name = sc.nextLine();
+
+            System.out.print("Enter New Department: ");
+            e.department = sc.nextLine();
+
+            System.out.print("Enter New Salary: ");
+            double salary = Double.parseDouble(sc.nextLine());
+
+            if (salary < 0) {
+                System.out.println("Salary cannot be negative!");
+                return;
+            }
+
+            e.salary = salary;
+            System.out.println("Employee updated successfully!");
+        } else {
+            System.out.println("Employee not found!");
+        }
+    }
+
+    static void deleteEmployee() {
+        System.out.print("Enter Employee ID to delete: ");
+        int id = Integer.parseInt(sc.nextLine());
+
+        Employee e = findEmployee(id);
+
+        if (e != null) {
+            employees.remove(e);
+            System.out.println("Employee deleted successfully!");
+        } else {
+            System.out.println("Employee not found!");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n===== EMPLOYEE MANAGEMENT SYSTEM =====");
+            System.out.println("1. Add Employee");
+            System.out.println("2. View Employees");
+            System.out.println("3. Search Employee");
+            System.out.println("4. Update Employee");
+            System.out.println("5. Delete Employee");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+                case 1:
+                    addEmployee();
+                    break;
+
+                case 2:
+                    viewEmployees();
+                    break;
+
+                case 3:
+                    searchEmployee();
+                    break;
+
+                case 4:
+                    updateEmployee();
+                    break;
+
+                case 5:
+                    deleteEmployee();
+                    break;
+
+                case 6:
+                    System.out.println("Thank you for using the system!");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        }
+    }
+}
